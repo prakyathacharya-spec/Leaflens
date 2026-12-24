@@ -50,14 +50,16 @@ export function pickFile() {
 
 async function handleFile(file) {
   if (!file || busy) return;
-  if (file.type && !file.type.startsWith("image/")) {
+  // Some devices label iPhone photos as a generic file, so the name counts too.
+  const isHeic = /\.hei[cf]$/i.test(file.name || "") || /^image\/hei[cf]/.test(file.type);
+  if (!isHeic && file.type && !file.type.startsWith("image/")) {
     startAnalysisView(null);
     finishPipeline(false);
     renderError("That file isn't a photo. Please choose a JPG, PNG, WEBP or HEIC image.");
     return;
   }
   let photo = file;
-  if (/\.hei[cf]$/i.test(file.name || "") || /^image\/hei[cf]/.test(file.type)) {
+  if (isHeic) {
     busy = true;
     toast("Converting your iPhone photo…");
     try {
