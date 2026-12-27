@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dataset photos (too large for GitHub); plant_info.json is kept
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/cache/
+
+# Only the two trained models the app uses are kept
+models/yolo_runs/
+yolov8n-cls.pt
+*.h5
+*.onnx
+*.tflite
+
+# Local files
+experiments.db
+runs/
+logs/
+.DS_Store
